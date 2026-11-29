@@ -1,0 +1,10 @@
+# Each app has its own .gitignore too; these apply everywhere.
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

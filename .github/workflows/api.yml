@@ -1,0 +1,43 @@
+name: API
+on:
+  pull_request:
+    paths: ["jigjam-api/**", ".github/workflows/api.yml"]
+  push:
+    branches: [main]
+    paths: ["jigjam-api/**", ".github/workflows/api.yml"]
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: jigjam-api
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: jigjam
+          POSTGRES_PASSWORD: jigjam
+          POSTGRES_DB: jigjam_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U jigjam" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://jigjam:jigjam@localhost:5432/jigjam_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: jigjam-api/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Migrations match the schema
+        run: npx drizzle-kit check
+      - run: npm test
+      - run: npm run build

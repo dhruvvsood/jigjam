@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens — copied from the Figma variables (collection "Jigjam"). */
+@theme {
+  --color-paper: #f5efe4;
+  --color-paper-deep: #ede3d0;
+  --color-card: #fffbf4;
+  --color-felt: #3d5646;
+  --color-felt-deep: #2f4537;
+  --color-ink: #2a2723;
+  --color-soft: #6b645a;
+  --color-on-dark: #fff8ec;
+  --color-line: #dcd0bc;
+  --color-terracotta: #c65d3b;
+  --color-sage: #7e9c7a;
+  --color-blue: #6f93b0;
+  --color-mustard: #e2a93b;
+  --color-blush: #e59a93;
+
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-tactile: 0 4px 0 0 var(--color-ink);
+  --shadow-tactile-pressed: 0 1px 0 0 var(--color-ink);
+  --page-max: 1280px;
+
+  --shadow-card: 0 8px 24px rgb(42 39 35 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variation-settings: "opsz" 14;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Fraunces for headings (Figma renders it with WONK on), Caveat for handwritten notes. */
+@utility font-display {
+  font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+@utility font-hand {
+  font-family: "Caveat", "Comic Sans MS", cursive;
+  font-weight: 700;
+}
+
+/* Desktop page gutter: content sits in a centred column that is 80% of the
+   viewport, capped at --page-max. Section backgrounds still run full-bleed. */
+@utility px-page {
+  padding-inline: max(10%, calc((100% - var(--page-max)) / 2));
+}
+
+/* Same gutter, for fixed elements that should line up with the content column's right edge. */
+@utility right-page {
+  right: max(10%, calc((100% - var(--page-max)) / 2));
+}

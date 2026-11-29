@@ -1,0 +1,29 @@
+name: Web
+on:
+  pull_request:
+    paths: ["jigjam-web/**", ".github/workflows/web.yml"]
+  push:
+    branches: [main]
+    paths: ["jigjam-web/**", ".github/workflows/web.yml"]
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: jigjam-web
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: jigjam-web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
